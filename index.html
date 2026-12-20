@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>もちのにわあそび</title>
-<meta name="description" content="白猫のもちと全8面のぼうけん＆庭あそび！ 大だぬきやカニ大将、月ぎつねに挑む3Dアクションゲーム。">
+<meta name="description" content="白猫のもちと全16面の3Dぼうけん＆庭あそび！ 横スクロール・立体アスレチック・5体のボス戦に挑む3Dアクションゲーム。">
 <meta property="og:title" content="もちのにわあそび">
-<meta property="og:description" content="もちと一緒に全8面を大ぼうけん！ 庭あそびや星あつめ、4体のボス戦も楽しめる3Dアクションゲーム。">
+<meta property="og:description" content="もちと一緒に全16面を大ぼうけん！ 横スクロールや3Dコース、5体のボス戦、庭あそびまで楽しめる3Dアクションゲーム。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://koimakita.github.io/mochi-no-niwa-asobi/TemplateData/share.jpg">
 <meta property="og:url" content="https://koimakita.github.io/mochi-no-niwa-asobi/">
@@ -57,7 +57,7 @@ p { margin: 0; font-size: 17px; line-height: 1.7; }
 // first touch, so select the engine's own path for browsers without the feature.
 try { WebAssembly.promising = undefined; } catch (e) { console.warn(e); }
 </script>
-<script src="Build/0bcdb8280fc091252cc768cbcd2f692d.loader.js"></script>
+<script src="Build/f42eb9ff3a86b3c51e8083c685632c95.loader.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const canvas = $("game");
@@ -78,9 +78,9 @@ if (isIOS && !sessionStorage.getItem("mochiTipClosed")) {
 if (typeof createUnityInstance !== "function") fail("loader missing");
 else createUnityInstance(canvas, {
   arguments: [],
-  dataUrl: "Build/8fb1c70f431202654a8ec8497dc9e288.data.unityweb",
+  dataUrl: "Build/e96c7e18190299ef3b0ce783f29f5206.data.unityweb",
   frameworkUrl: "Build/80a915c32d529b1a68db596e54b3024a.framework.js.unityweb",
-  codeUrl: "Build/2a5398a9d134c03abc963250f028423f.wasm.unityweb",
+  codeUrl: "Build/479ee51b5229f7858d84563a525d60aa.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets",
   companyName: "MochiStudio",
   productName: "MochiGarden",
