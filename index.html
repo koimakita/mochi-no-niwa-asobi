@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>もちのにわあそび</title>
+<meta name="description" content="白猫のもちと、おじいちゃんの庭であそぶ3Dゲーム。もぐらタッチや星あつめ、縁側でのお昼寝も。">
+<meta property="og:title" content="もちのにわあそび">
+<meta property="og:description" content="もちと一緒に、もぐらタッチや星あつめを楽しむ、縁側のある庭の3Dゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://koimakita.github.io/mochi-no-niwa-asobi/TemplateData/share.jpg">
+<meta property="og:url" content="https://koimakita.github.io/mochi-no-niwa-asobi/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff5dd">
+<link rel="icon" href="TemplateData/icon.png">
+<link rel="apple-touch-icon" href="TemplateData/icon.png">
+<style>
+@font-face { font-family: Rounded; src: url(TemplateData/rounded.woff2) format("woff2"); font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #fff5dd; overscroll-behavior: none; }
+body { font-family: Rounded, "Hiragino Maru Gothic ProN", sans-serif; color: #593328; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#stage { position: fixed; inset: 0; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: #2f2a1f; }
+#game { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+#cover, #turn { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: #fff5dd; }
+#cover { transition: opacity .5s; }
+#cover.done { opacity: 0; pointer-events: none; }
+#cover img { width: 120px; height: 120px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 4px 0 #e8cfa4; }
+h1 { margin: 0; font-size: clamp(28px, 6vw, 46px); line-height: 1.2; }
+p { margin: 0; font-size: 17px; line-height: 1.7; }
+#track { width: min(300px, 70vw); height: 14px; padding: 3px; border-radius: 9px; background: #ead7b7; }
+#bar { width: 8px; min-width: 8px; height: 100%; border-radius: 6px; background: #e36045; transition: width .2s; }
+#turn { display: none; z-index: 2; font-size: 20px; }
+#phone { width: 44px; height: 76px; border: 5px solid #593328; border-radius: 10px; animation: turn 2.4s ease-in-out infinite; }
+@keyframes turn { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { #phone { animation: none; transform: rotate(-90deg); } }
+@media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; } }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="game" tabindex="0" aria-label="もちのにわあそび"></canvas></div>
+<div id="cover">
+  <img src="TemplateData/icon.png" alt="">
+  <h1>もちのにわあそび</h1>
+  <div id="track" role="progressbar" aria-label="読み込み" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div>
+  <p id="note">にわをひらいています</p>
+</div>
+<div id="turn"><div id="phone"></div><p>画面を横向きにして遊んでね</p></div>
+<script>
+// The player only needs stack switching for WebGPU. With it on, Unity 6000.7 stops on the
+// first touch, so select the engine's own path for browsers without the feature.
+try { WebAssembly.promising = undefined; } catch (e) { console.warn(e); }
+</script>
+<script src="Build/bd69ad99b0f36504df4fa2ce79ba1e0d.loader.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $("game");
+function fail(error) {
+  console.error(error);
+  $("track").hidden = true;
+  $("cover").classList.remove("done");
+  $("note").textContent = "読み込めませんでした。ブラウザを新しくするか、別のブラウザでおためしください。";
+}
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+canvas.addEventListener("pointerdown", () => canvas.focus());
+// Keep the page still while the arrow keys and space bar steer the cat.
+addEventListener("keydown", e => { if (/^(Arrow|Space$)/.test(e.code)) e.preventDefault(); });
+if (typeof createUnityInstance !== "function") fail("loader missing");
+else createUnityInstance(canvas, {
+  arguments: [],
+  dataUrl: "Build/7f07c0000cd1022e80420f07609c7db0.data.unityweb",
+  frameworkUrl: "Build/80a915c32d529b1a68db596e54b3024a.framework.js.unityweb",
+  codeUrl: "Build/73d9683039129da77b6be035203cd79d.wasm.unityweb",
+  streamingAssetsUrl: "StreamingAssets",
+  companyName: "MochiStudio",
+  productName: "MochiGarden",
+  productVersion: "0.1.0",
+  devicePixelRatio: Math.min(devicePixelRatio || 1, 1.5),
+  showBanner: (message, type) => { if (type === "error") fail(message); else console.warn(message); }
+}, progress => {
+  $("bar").style.width = progress * 100 + "%";
+  $("track").setAttribute("aria-valuenow", Math.round(progress * 100));
+}).then(() => { $("cover").classList.add("done"); canvas.focus(); }).catch(fail);
+</script>
+</body>
+</html>
