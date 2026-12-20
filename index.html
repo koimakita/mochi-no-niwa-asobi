@@ -4,33 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>もちのにわあそび</title>
-<meta name="description" content="白猫のもちと、おじいちゃんの庭であそぶ3Dゲーム。もぐらタッチや星あつめ、縁側でのお昼寝も。">
+<meta name="description" content="白猫のもちと全8面のぼうけん＆庭あそび！ 大だぬきやカニ大将、月ぎつねに挑む3Dアクションゲーム。">
 <meta property="og:title" content="もちのにわあそび">
-<meta property="og:description" content="もちと一緒に、もぐらタッチや星あつめを楽しむ、縁側のある庭の3Dゲーム。">
+<meta property="og:description" content="もちと一緒に全8面を大ぼうけん！ 庭あそびや星あつめ、4体のボス戦も楽しめる3Dアクションゲーム。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://koimakita.github.io/mochi-no-niwa-asobi/TemplateData/share.jpg">
 <meta property="og:url" content="https://koimakita.github.io/mochi-no-niwa-asobi/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff5dd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="もちのにわ">
 <link rel="icon" href="TemplateData/icon.png">
 <link rel="apple-touch-icon" href="TemplateData/icon.png">
 <style>
 @font-face { font-family: Rounded; src: url(TemplateData/rounded.woff2) format("woff2"); font-display: swap; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #fff5dd; overscroll-behavior: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2f2a1f; overscroll-behavior: none; }
 body { font-family: Rounded, "Hiragino Maru Gothic ProN", sans-serif; color: #593328; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-#stage { position: fixed; inset: 0; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: #2f2a1f; }
+#stage { position: fixed; inset: 0; background: #2f2a1f; }
 #game { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
 #cover, #turn { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: #fff5dd; }
-#cover { transition: opacity .5s; }
+#cover { transition: opacity .5s; z-index: 3; }
 #cover.done { opacity: 0; pointer-events: none; }
 #cover img { width: 120px; height: 120px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 4px 0 #e8cfa4; }
 h1 { margin: 0; font-size: clamp(28px, 6vw, 46px); line-height: 1.2; }
 p { margin: 0; font-size: 17px; line-height: 1.7; }
 #track { width: min(300px, 70vw); height: 14px; padding: 3px; border-radius: 9px; background: #ead7b7; }
 #bar { width: 8px; min-width: 8px; height: 100%; border-radius: 6px; background: #e36045; transition: width .2s; }
-#turn { display: none; z-index: 2; font-size: 20px; }
+#turn { display: none; z-index: 4; font-size: 20px; }
 #phone { width: 44px; height: 76px; border: 5px solid #593328; border-radius: 10px; animation: turn 2.4s ease-in-out infinite; }
+#ios-tip { display: none; position: fixed; top: max(8px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 2; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; background: rgba(63,56,90,.92); color: #fff9e9; font-size: 13px; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,.28); }
+#ios-tip button { border: 0; background: #e36045; color: #fff9e9; width: 22px; height: 22px; border-radius: 50%; font: inherit; font-weight: bold; line-height: 1; padding: 0; cursor: pointer; }
 @keyframes turn { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 @media (prefers-reduced-motion: reduce) { #phone { animation: none; transform: rotate(-90deg); } }
 @media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; } }
@@ -38,6 +44,7 @@ p { margin: 0; font-size: 17px; line-height: 1.7; }
 </head>
 <body>
 <div id="stage"><canvas id="game" tabindex="0" aria-label="もちのにわあそび"></canvas></div>
+<div id="ios-tip" role="status"><span>共有 →「ホーム画面に追加」で全画面にできるよ</span><button type="button" id="ios-close" aria-label="閉じる">×</button></div>
 <div id="cover">
   <img src="TemplateData/icon.png" alt="">
   <h1>もちのにわあそび</h1>
@@ -50,7 +57,7 @@ p { margin: 0; font-size: 17px; line-height: 1.7; }
 // first touch, so select the engine's own path for browsers without the feature.
 try { WebAssembly.promising = undefined; } catch (e) { console.warn(e); }
 </script>
-<script src="Build/bd69ad99b0f36504df4fa2ce79ba1e0d.loader.js"></script>
+<script src="Build/0bcdb8280fc091252cc768cbcd2f692d.loader.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const canvas = $("game");
@@ -64,12 +71,16 @@ canvas.addEventListener("contextmenu", e => e.preventDefault());
 canvas.addEventListener("pointerdown", () => canvas.focus());
 // Keep the page still while the arrow keys and space bar steer the cat.
 addEventListener("keydown", e => { if (/^(Arrow|Space$)/.test(e.code)) e.preventDefault(); });
+const isIOS = /iPhone|iPod|iPad/i.test(navigator.userAgent) && !window.navigator.standalone && !matchMedia("(display-mode: standalone)").matches;
+if (isIOS && !sessionStorage.getItem("mochiTipClosed")) {
+  $("ios-close").addEventListener("click", () => { $("ios-tip").style.display = "none"; sessionStorage.setItem("mochiTipClosed", "1"); });
+}
 if (typeof createUnityInstance !== "function") fail("loader missing");
 else createUnityInstance(canvas, {
   arguments: [],
-  dataUrl: "Build/7f07c0000cd1022e80420f07609c7db0.data.unityweb",
+  dataUrl: "Build/8fb1c70f431202654a8ec8497dc9e288.data.unityweb",
   frameworkUrl: "Build/80a915c32d529b1a68db596e54b3024a.framework.js.unityweb",
-  codeUrl: "Build/73d9683039129da77b6be035203cd79d.wasm.unityweb",
+  codeUrl: "Build/2a5398a9d134c03abc963250f028423f.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets",
   companyName: "MochiStudio",
   productName: "MochiGarden",
@@ -79,7 +90,11 @@ else createUnityInstance(canvas, {
 }, progress => {
   $("bar").style.width = progress * 100 + "%";
   $("track").setAttribute("aria-valuenow", Math.round(progress * 100));
-}).then(() => { $("cover").classList.add("done"); canvas.focus(); }).catch(fail);
+}).then(() => {
+  $("cover").classList.add("done");
+  if (isIOS && !sessionStorage.getItem("mochiTipClosed")) $("ios-tip").style.display = "flex";
+  canvas.focus();
+}).catch(fail);
 </script>
 </body>
 </html>
