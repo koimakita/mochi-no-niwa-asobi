@@ -57,7 +57,7 @@ p { margin: 0; font-size: 17px; line-height: 1.7; }
 // first touch, so select the engine's own path for browsers without the feature.
 try { WebAssembly.promising = undefined; } catch (e) { console.warn(e); }
 </script>
-<script src="Build/238d666ebd903785ae7c5c9149817e85.loader.js"></script>
+<script src="Build/9ad08a8aed594b9152dc876092a776ad.loader.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const canvas = $("game");
@@ -78,9 +78,9 @@ if (isIOS && !sessionStorage.getItem("mochiTipClosed")) {
 if (typeof createUnityInstance !== "function") fail("loader missing");
 else createUnityInstance(canvas, {
   arguments: [],
-  dataUrl: "Build/66d70b24ac306a1a5b47d57db820b628.data.unityweb",
+  dataUrl: "Build/21be9e042e0bd1069b0ee6f12de13e1c.data.unityweb",
   frameworkUrl: "Build/80a915c32d529b1a68db596e54b3024a.framework.js.unityweb",
-  codeUrl: "Build/a77c7839018be68e487ddbaa7547fc3d.wasm.unityweb",
+  codeUrl: "Build/73a8db48a87108c71e7f8ab0688d7006.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets",
   companyName: "MochiStudio",
   productName: "MochiGarden",
