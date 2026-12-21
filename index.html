@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>もちのにわあそび</title>
-<meta name="description" content="白猫のもちと全16面の3Dぼうけん＆庭あそび！ 横スクロール・立体アスレチック・5体のボス戦に挑む3Dアクションゲーム。">
+<meta name="description" content="白猫のもちと全20面の3Dぼうけん＆庭あそび！ 金魚すくい・花火・横スクロール・立体アスレチック・5体のボス戦に挑む3Dアクションゲーム。">
 <meta property="og:title" content="もちのにわあそび">
-<meta property="og:description" content="もちと一緒に全16面を大ぼうけん！ 横スクロールや3Dコース、5体のボス戦、庭あそびまで楽しめる3Dアクションゲーム。">
+<meta property="og:description" content="もちと一緒に全20面を大ぼうけん！ 金魚すくい・花火・横スクロールや3Dコース、5体のボス戦、庭あそびまで楽しめる3Dアクションゲーム。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://koimakita.github.io/mochi-no-niwa-asobi/TemplateData/share.jpg">
 <meta property="og:url" content="https://koimakita.github.io/mochi-no-niwa-asobi/">
@@ -61,7 +61,7 @@ p { margin: 0; font-size: 17px; line-height: 1.7; }
 // first touch, so select the engine's own path for browsers without the feature.
 try { WebAssembly.promising = undefined; } catch (e) { console.warn(e); }
 </script>
-<script src="Build/5373ac046a994a727ac7028e618a87f2.loader.js"></script>
+<script src="Build/f78cba64a5759ede0054d0cc096ea0ed.loader.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const canvas = $("game");
@@ -98,9 +98,9 @@ else createUnityInstance(canvas, {
   autoSyncPersistentDataPath: true,
   // Unity names the bundles by content, so a new build automatically gets fresh cache keys.
   cacheControl: url => /[/]?[a-f0-9]{32}\.(data|wasm|framework\.js)\.unityweb$/.test(url) ? "immutable" : "must-revalidate",
-  dataUrl: "Build/0f3d0fab3add9ab8185f27a5922ad3a0.data.unityweb",
+  dataUrl: "Build/e6ebec51550059098a52689746ca8117.data.unityweb",
   frameworkUrl: "Build/80a915c32d529b1a68db596e54b3024a.framework.js.unityweb",
-  codeUrl: "Build/892c6673463616d51fad277d7a1f3f79.wasm.unityweb",
+  codeUrl: "Build/6329a280fc529e5a7b1932ac8a85e508.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets",
   companyName: "MochiStudio",
   productName: "MochiGarden",
