@@ -61,7 +61,7 @@ p { margin: 0; font-size: 17px; line-height: 1.7; }
 // first touch, so select the engine's own path for browsers without the feature.
 try { WebAssembly.promising = undefined; } catch (e) { console.warn(e); }
 </script>
-<script src="Build/fbf615443e396d4b4f75dc301030d5b1.loader.js"></script>
+<script src="Build/49d226049847e11ef35e9ddc468db0bb.loader.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const canvas = $("game");
@@ -98,9 +98,9 @@ else createUnityInstance(canvas, {
   autoSyncPersistentDataPath: true,
   // Unity names the bundles by content, so a new build automatically gets fresh cache keys.
   cacheControl: url => /[/]?[a-f0-9]{32}\.(data|wasm|framework\.js)\.unityweb$/.test(url) ? "immutable" : "must-revalidate",
-  dataUrl: "Build/4275cfc68515386a1839ec653257968f.data.unityweb",
+  dataUrl: "Build/2537d74000e6a1567ecab4f3dae576c7.data.unityweb",
   frameworkUrl: "Build/80a915c32d529b1a68db596e54b3024a.framework.js.unityweb",
-  codeUrl: "Build/06e0b8618a812acd8c2fe428ba732c11.wasm.unityweb",
+  codeUrl: "Build/25d440a7964dd22ee3b9b6d081ffcb16.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets",
   companyName: "MochiStudio",
   productName: "MochiGarden",
